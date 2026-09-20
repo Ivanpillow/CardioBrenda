@@ -147,6 +147,18 @@
   font-size: 0.85rem;
 }
 
+.footer__legal {
+  text-align: center;
+}
+
+.footer__legal > span {
+  display: block;
+}
+
+.footer__notice {
+  margin-top: 4px;
+}
+
 .floating-actions {
   position: fixed;
   right: 14px;

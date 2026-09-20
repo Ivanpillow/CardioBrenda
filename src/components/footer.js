@@ -11,7 +11,10 @@
             <strong>Dra. Brenda Muñoz</strong>
             <span>Cardiología Clínica</span>
           </div>
-          <p>© 2026 Dra. Brenda Muñoz. Todos los derechos reservados.</p>
+          <p class="footer__legal">
+            <span>© 2026 Dra. Brenda Muñoz. Todos los derechos reservados.</span>
+            <span class="footer__notice">Aviso de publicidad Cofepris: 2609142002A00453</span>
+          </p>
         </div>
       </footer>
     `;

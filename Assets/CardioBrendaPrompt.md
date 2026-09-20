@@ -41,7 +41,7 @@ Información:
 
 ubicación: Montecito 38, Piso 20, Oficina 19. Nápoles, Benito Juárez, 03810, Ciudad de México.
 
-teléfono: 3332008763
+teléfono: 55 7204 7990
 
 correo: brendahm7@gmail.com
 
@@ -67,7 +67,7 @@ Versión móvil:
 
 &#x20; - WhatsApp con fondo translúcido al 60%, visible y fácil de tocar.
 
-&#x20; - Teléfono con fondo translúcido al 60%, enlazado con `tel: 3332008763`.
+&#x20; - Teléfono con fondo translúcido al 60%, enlazado con `tel: 55 7204 7990`.
 
 \- Íconos de contacto accesibles:
 
@@ -75,7 +75,7 @@ Versión móvil:
 
 &#x20; - Correo abre una pequeña selección con Gmail, Outlook y opción mailto, con el correo ya precargado (brendahm7@gmail.com).
 
-&#x20; - Llamada abre directamente la app de teléfono con el número exacto (3332008763).
+&#x20; - Llamada abre directamente la app de teléfono con el número exacto (55 7204 7990).
 
 \- La información extensa debe estar organizada en secciones o pestañas para no saturar la primera vista.
 
@@ -165,7 +165,7 @@ Interacciones obligatorias:
 
 \- WhatsApp debe usar enlace directo `https://wa.me/NUMERO?text=MENSAJE`.
 
-\- Teléfono debe usar `tel:3332008763`.
+\- Teléfono debe usar `tel:+52 55 7204 7990`.
 
 \- Ubicación debe abrir Google Maps en nueva pestaña.
 
@@ -225,7 +225,7 @@ Datos de contacto:
 
 \- Correo electrónico: brendahm7@gmail.com
 
-\- Teléfono: 3332008763
+\- Teléfono: 55 7204 7990
 
 \- WhatsApp: usar el mismo número telefónico, con enlace directo a conversación.
 
@@ -283,7 +283,7 @@ Instrucciones de implementación:
 
 \- Usar el correo `brendahm7@gmail.com` en las opciones de Gmail, Outlook y mailto.
 
-\- Usar el teléfono `3332008763` para los enlaces de llamada y WhatsApp.
+\- Usar el teléfono `55 7204 7990` para los enlaces de llamada y WhatsApp.
 
 
 

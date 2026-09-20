@@ -183,7 +183,7 @@
       logoSmall: asset("Assets/LogoHeaderMark.png"),
       logoMark: asset("Assets/LogoMarkHero.png"),
       hero: asset("Assets/hero-cardiology.png"),
-      heroMobile: asset("Assets/hero-brenda-mobile.jpeg"),
+      heroMobile: asset("Assets/ImagenHeroMobile.jpeg"),
       heroVideo: asset("Assets/videoDoctoraHero.mp4")
     },
     pages: {
@@ -191,9 +191,9 @@
     },
     contact: {
       email: "brendahm7@gmail.com",
-      phone: "3332008763",
-      displayPhone: "333 200 8763",
-      whatsappPhone: "523332008763",
+      phone: "+525572047990",
+      displayPhone: "55 7204 7990",
+      whatsappPhone: "525572047990",
       address: "Montecito 38. Nápoles, Benito Juárez, 03810, Ciudad de México.",
       shortAddress: "Montecito 38, Nápoles",
       weekdays: "Lunes a viernes: 8:00 a.m. a 12:00 p.m.",
