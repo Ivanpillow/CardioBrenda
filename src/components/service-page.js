@@ -39,7 +39,7 @@
       <main class="service-page">
         <section class="service-hero">
           <div class="page-shell service-hero__grid">
-            <div class="service-hero__copy reveal">
+            <div class="service-hero__copy">
               <p class="section-kicker">Servicio de cardiología</p>
               <h1 class="service-hero__title${titleClass}">${service.title}</h1>
               <p>${service.description}</p>
@@ -51,7 +51,7 @@
                     </div>`
                   : ""
               }
-              <div class="service-actions">
+              <div class="service-actions" data-primary-cta>
                 <a class="button button--whatsapp" href="${links.whatsapp(whatsAppMessage)}" target="_blank" rel="noopener">
                   ${icon("whatsapp", "icon icon--brand icon--small")}
                   WhatsApp
@@ -62,7 +62,7 @@
                 </a>
               </div>
             </div>
-            <figure class="service-hero__media reveal">
+            <figure class="service-hero__media">
               <img src="${service.image}" alt="${service.title}">
             </figure>
           </div>

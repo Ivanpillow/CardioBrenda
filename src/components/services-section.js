@@ -9,11 +9,12 @@
             <div class="service-card__icon">${icon(service.icon)}</div>
             <div class="service-card__body">
               <div>
+                ${index === 0 ? `<span class="service-card__badge">${service.short}</span>` : ""}
                 <h3>${service.title}</h3>
                 <p>${service.summary}</p>
               </div>
               <a class="service-card__link" href="${service.page}">
-                Ver servicio
+                <span>Ver servicio<span class="visually-hidden">: ${service.title}</span></span>
                 ${icon("arrow-right", "icon icon--small")}
               </a>
             </div>

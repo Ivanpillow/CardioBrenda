@@ -190,10 +190,16 @@
       home: page("")
     },
     contact: {
-      email: "brendahm7@gmail.com",
+      email: "cardiobrendam@gmail.com",
+      // Teléfono de trabajo de la doctora: se usa para llamadas
       phone: "+525572047990",
       displayPhone: "55 7204 7990",
-      whatsappPhone: "525572047990",
+      // Asistente virtual de agenda (WhatsApp): todos los botones de agendar van aquí
+      whatsappPhone: "525599629260",
+      displayWhatsapp: "55 9962 9260",
+      instagram: "https://www.instagram.com/cardiobrendamunoz/",
+      instagramHandle: "@cardiobrendamunoz",
+      doctoralia: "https://www.doctoralia.com.mx/perfil/brenda-hernandez-munoz",
       address: "Montecito 38. Nápoles, Benito Juárez, 03810, Ciudad de México.",
       shortAddress: "Montecito 38, Nápoles",
       weekdays: "Lunes a viernes: 8:00 a.m. a 12:00 p.m.",

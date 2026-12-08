@@ -6,7 +6,7 @@
     const links = window.CardioLinks;
     return `
       <div class="contact-backdrop" data-contact-backdrop aria-hidden="true"></div>
-      <aside class="contact-panel" id="contacto" data-contact-panel aria-hidden="true" aria-labelledby="contact-panel-title">
+      <aside class="contact-panel" id="contacto" data-contact-panel aria-hidden="true" aria-labelledby="contact-panel-title" tabindex="-1">
         <div class="contact-panel__header">
           <div>
             <h2 id="contact-panel-title">Contacto y ubicación</h2>
@@ -19,13 +19,13 @@
         <div class="contact-panel__grid">
           <a class="contact-panel__card" href="${links.tel}">
             ${icon("phone", "icon card-icon")}
-            <span>Teléfono</span>
+            <span>Teléfono del consultorio</span>
             <strong>${contact.displayPhone}</strong>
           </a>
           <a class="contact-panel__card" href="${links.whatsapp()}" target="_blank" rel="noopener">
             ${icon("whatsapp", "icon icon--brand card-icon")}
-            <span>WhatsApp</span>
-            <strong>Enviar mensaje directo</strong>
+            <span>Agenda virtual por WhatsApp</span>
+            <strong>${contact.displayWhatsapp}</strong>
           </a>
           <button class="contact-panel__card" type="button" data-email-trigger>
             ${icon("mail", "icon card-icon")}
@@ -51,7 +51,7 @@
         <div class="contact-panel__actions">
           <a class="button button--whatsapp" href="${links.whatsapp()}" target="_blank" rel="noopener">
             ${icon("whatsapp", "icon icon--brand icon--small")}
-            Agendar por WhatsApp
+            Agendar
           </a>
           <button class="button button--secondary" type="button" data-email-trigger>
             ${icon("mail", "icon icon--small")}

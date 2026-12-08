@@ -27,43 +27,30 @@
           <span class="hero__audio-icon hero__audio-icon--sound">${icon("volume-2")}</span>
         </button>
         <div class="hero__inner">
-          <div class="hero__copy reveal">
+          <div class="hero__copy">
             <p class="section-kicker">Cardiología Clínica en CDMX</p>
             <h1>Dra. Brenda Muñoz</h1>
             <p class="hero__lead">Atención integral con una valoración clara, profesional y detallada para cuidar tu salud cardiovascular.</p>
-            <div class="hero__actions" aria-label="Acciones principales">
+            <div class="hero__actions" aria-label="Acciones principales" data-primary-cta>
               <a class="button button--whatsapp" href="${links.whatsapp()}" target="_blank" rel="noopener">
                 ${icon("whatsapp", "icon icon--brand icon--small")}
-                Agendar por WhatsApp
+                Agendar
               </a>
               <a class="button button--secondary" href="${links.tel}">
                 ${icon("phone", "icon icon--small")}
                 Llamar
               </a>
-            </div>
-            <div class="quick-actions" aria-label="Accesos rápidos">
-              <a href="${links.whatsapp()}" target="_blank" rel="noopener" aria-label="Enviar WhatsApp">
-                ${icon("whatsapp", "icon icon--brand")}
-                WhatsApp
-              </a>
-              <a href="${links.tel}" aria-label="Llamar al ${data.contact.phone}">
-                ${icon("phone")}
-                Llamada
-              </a>
-              <a href="${links.maps}" target="_blank" rel="noopener" aria-label="Abrir ubicación en Google Maps">
-                ${icon("map-pin")}
-                Ubicación
+              <a class="button button--ghost" href="${links.maps}" target="_blank" rel="noopener">
+                ${icon("map-pin", "icon icon--small")}
+                <span>Cómo llegar</span>
               </a>
             </div>
           </div>
 
-          <div class="hero__summary reveal" aria-label="Resumen de consulta">
-            <span class="hero__logo-frame logo-frame">
-              <img src="${data.assets.logoMark}" alt="Marca de la Dra. Brenda Muñoz">
-            </span>
+          <div class="hero__summary" aria-label="Resumen de consulta">
             <div class="appointment-panel">
               <div>
-                <span>Consulta en Nápoles</span>
+                <span>Ubicación</span>
                 <strong>Montecito 38, Nápoles</strong>
               </div>
               <div>
@@ -75,6 +62,9 @@
                 <strong>9:00 a.m. a 6:00 p.m.</strong>
               </div>
             </div>
+            <span class="hero__logo-frame logo-frame">
+              <img src="${data.assets.logoMark}" alt="Marca de la Dra. Brenda Muñoz">
+            </span>
           </div>
         </div>
       </section>

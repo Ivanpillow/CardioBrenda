@@ -15,11 +15,11 @@
             ${icon("map-pin")}
             ${contact.shortAddress}
           </a>
-          <span class="topbar__item">
+          <span class="topbar__item topbar__item--hours">
             ${icon("clock")}
             Lun a vie 8:00 a.m. a 12:00 p.m. | Sáb y dom 9:00 a.m. a 6:00 p.m.
           </span>
-          <a class="topbar__icon" href="${links.whatsapp()}" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+          <a class="topbar__icon" href="${links.whatsapp()}" target="_blank" rel="noopener" aria-label="Agendar por WhatsApp">
             ${icon("whatsapp", "icon icon--brand")}
           </a>
         </div>

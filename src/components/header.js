@@ -7,7 +7,7 @@
     const serviceLinks = data.services
       .map(
         (service) => `
-          <a href="${service.page}">
+          <a href="${service.page}" data-service-id="${service.id}">
             <strong>${service.title}</strong>
             <span>${service.short}</span>
           </a>
@@ -42,6 +42,10 @@
             </div>
             <button class="nav__link" type="button" data-contact-toggle aria-expanded="false">Contacto</button>
           </nav>
+          <a class="header-link" href="${data.contact.doctoralia}" target="_blank" rel="noopener" aria-label="Ver perfil y opiniones en Doctoralia" title="Perfil en Doctoralia">
+            ${icon("calendar-check")}
+            <span class="header-link__label">Doctoralia</span>
+          </a>
           <button class="menu-button" type="button" data-menu-button aria-label="Abrir menú" aria-expanded="false">
             ${icon("menu", "icon menu-button__open")}
             ${icon("x", "icon menu-button__close")}

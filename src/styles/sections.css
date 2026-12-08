@@ -1,15 +1,15 @@
 .section {
-  padding: 56px 0;
+  padding: var(--section-space) 0;
 }
 
 .section-heading {
   display: grid;
-  gap: 8px;
-  margin-bottom: 22px;
+  gap: var(--space-2);
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
 .section-heading h2 {
-  max-width: 780px;
+  max-width: 18ch;
 }
 
 .section-heading p:not(.section-kicker),
@@ -22,39 +22,68 @@
   color: var(--muted);
 }
 
+/* Fondos alternos: cada sección es una región común distinta (Gestalt) */
 .intro {
   background: var(--surface-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.trust {
+  background: var(--surface-strong);
+  border-top: 1px solid var(--line);
 }
 
 .intro__grid {
   display: grid;
-  gap: 22px;
+  gap: var(--space-6);
+}
+
+.intro .section-heading {
+  margin-bottom: 0;
+}
+
+.intro .section-heading .intro-copy {
+  margin-top: var(--space-3);
 }
 
 .intro-copy {
-  max-width: 680px;
-  font-size: 1rem;
+  max-width: 58ch;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .intro-list {
   display: grid;
-  gap: 10px;
+  gap: var(--space-3);
 }
 
 .intro-list article,
 .info-card,
 .service-card {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: 0 14px 34px rgba(24, 71, 103, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-sm);
 }
 
 .intro-list article,
 .info-card {
-  padding: 18px;
+  padding: 22px;
+}
+
+.intro-list article {
+  background: var(--bg);
+  box-shadow: none;
+}
+
+.intro-list article h3::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin-bottom: 14px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .card-icon {
@@ -64,48 +93,82 @@
   margin-bottom: 18px;
 }
 
+/* Ícono en mosaico: misma forma que en las tarjetas de servicio (similitud) */
+.info-card .card-icon {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.info-card p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
 .trust-grid {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .services-list {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
+/*
+ * Toda la tarjeta es el área de clic (Ley de Fitts), no solo "Ver servicio".
+ * El enlace real sigue siendo uno solo, para lectores de pantalla.
+ */
 .service-card {
-  min-height: 160px;
-  padding: 16px;
+  position: relative;
+  min-height: 150px;
+  padding: 20px;
   display: grid;
   grid-template-columns: 44px 1fr;
-  gap: 14px;
+  gap: var(--space-4);
   align-items: start;
   transition:
-    transform 120ms var(--ease-smooth),
-    border-color 120ms var(--ease-smooth),
-    background-color 120ms var(--ease-smooth);
+    transform 220ms var(--ease-out),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
 }
 
-.service-card--featured {
-  background: rgba(231, 242, 248, 0.82);
-  border-color: rgba(19, 93, 141, 0.24);
+.service-card:active {
+  transform: scale(0.985);
+}
+
+.service-card:has(.service-card__link:focus-visible) {
+  outline: 3px solid rgba(19, 93, 141, 0.42);
+  outline-offset: 3px;
 }
 
 .service-card__icon {
   width: 44px;
   height: 44px;
-  border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--accent);
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.68);
+  background: var(--accent-soft);
 }
 
 .service-card__body {
   display: grid;
-  gap: 10px;
+  gap: var(--space-3);
+  height: 100%;
+  align-content: space-between;
+}
+
+.service-card h3 {
+  font-size: var(--fs-subtitle);
+}
+
+.service-card p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .service-card__link {
@@ -113,19 +176,143 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.service-card__link:focus-visible {
+  outline: none;
+}
+
+.service-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.service-card__link .icon {
+  transition: transform 220ms var(--ease-out);
+}
+
+/* Servicio principal: se distingue del resto (efecto Von Restorff) */
+.service-card--featured {
+  border-color: transparent;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 55%),
+    var(--accent-strong);
+  box-shadow: 0 2px 4px rgba(10, 53, 82, 0.12), 0 18px 40px rgba(13, 69, 107, 0.24);
+  color: var(--ink-inverse);
+}
+
+.service-card--featured p {
+  color: rgba(247, 251, 253, 0.8);
+}
+
+.service-card--featured .service-card__icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-inverse);
+}
+
+.service-card--featured .service-card__link {
+  color: var(--ink-inverse);
+}
+
+.service-card__badge {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  color: rgba(247, 251, 253, 0.72);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.service-card--featured:has(.service-card__link:focus-visible) {
+  outline-color: rgba(13, 69, 107, 0.5);
+}
+
+/*
+ * Redes: banda ligera antes del pie. Una sola acción, el ícono con los colores
+ * de Instagram para que se reconozca de un vistazo (similitud con la marca externa).
+ */
+.social {
+  padding: var(--space-7) 0;
+}
+
+.social-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+  padding: 22px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.social-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  box-shadow: 0 8px 20px rgba(214, 36, 159, 0.22);
+}
+
+.social-card__icon .icon {
+  width: 26px;
+  height: 26px;
+}
+
+.social-card__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.social-card__body p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.social-card__body .section-kicker {
+  color: var(--accent);
+}
+
+.social-card__title {
+  font-family: inherit;
+  font-size: var(--fs-subtitle);
+  font-weight: 600;
+  line-height: var(--lh-subtitle);
+  overflow-wrap: anywhere;
+}
+
+.social-card__link {
+  grid-column: 1 / -1;
+}
+
+/* Toda la tarjeta abre Instagram (Fitts): el enlace se estira sobre ella */
+.social-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
 
 .footer {
   border-top: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.68);
-  padding: 28px 0 34px;
+  padding: 32px 0 calc(36px + env(safe-area-inset-bottom, 0px));
 }
 
 .footer__inner {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   color: var(--muted);
 }
 
@@ -144,7 +331,7 @@
 }
 
 .footer p {
-  font-size: 0.85rem;
+  font-size: var(--fs-body);
 }
 
 .footer__legal {
@@ -159,56 +346,147 @@
   margin-top: 4px;
 }
 
+/*
+ * Botones flotantes: aparecen solo cuando los CTA principales ya no están en
+ * pantalla (no duplican acciones visibles). Entrada desde su propia esquina.
+ */
 .floating-actions {
   position: fixed;
-  right: 14px;
-  bottom: 18px;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   z-index: 35;
   display: grid;
   gap: 10px;
+  transform-origin: bottom right;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    visibility 0s;
+}
+
+.floating-actions.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.96);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    visibility 0s linear 160ms;
 }
 
 .floating-actions a {
   width: 54px;
   height: 54px;
-  border: 1px solid rgba(19, 93, 141, 0.22);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(19, 93, 141, 0.18);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.86);
   color: var(--accent-strong);
   display: grid;
   place-items: center;
-  box-shadow: 0 12px 26px rgba(24, 71, 103, 0.13);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
   transition:
-    transform 120ms var(--ease-smooth),
-    background-color 120ms var(--ease-smooth);
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-hover) ease,
+    box-shadow var(--dur-hover) ease;
+}
+
+.floating-actions a:active {
+  transform: scale(0.94);
 }
 
 .floating-actions a:first-child {
-  color: var(--whatsapp);
+  border-color: transparent;
+  background: var(--whatsapp);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .service-card--featured:hover {
+    border-color: transparent;
+    box-shadow: 0 4px 8px rgba(10, 53, 82, 0.14), 0 24px 48px rgba(13, 69, 107, 0.3);
+  }
+
+  .service-card:hover .service-card__link .icon {
+    transform: translateX(4px);
+  }
+
+  .service-card:active {
+    transform: scale(0.985);
+  }
+
+  .floating-actions a:hover {
+    box-shadow: var(--shadow);
+  }
+
+  .floating-actions a:first-child:hover {
+    background: var(--whatsapp-strong);
+  }
+
+  .social-card:has(.social-card__link:hover) {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+  }
 }
 
 @media (min-width: 760px) {
+  .social-card {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-5);
+    padding: 24px 28px;
+  }
+
+  .social-card__link {
+    grid-column: auto;
+  }
+
   .intro__grid {
     grid-template-columns: 0.95fr 1.05fr;
     align-items: start;
+    gap: var(--space-7);
   }
 
-  .intro-list {
+  .intro .section-heading {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--header-height) + var(--space-6));
+  }
+
+  /*
+   * Columnas con ancho suficiente (~45+ caracteres por línea) para que el
+   * texto justificado quede parejo, incluso donde el navegador no separa sílabas.
+   */
+  .trust-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .trust-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
+@media (min-width: 900px) {
   .services-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
   }
 
   .service-card--featured {
     grid-column: span 2;
+    min-height: 180px;
+    padding: 28px;
+  }
+
+  .service-card--featured h3 {
+    font-size: var(--fs-subtitle);
+  }
+
+  .service-card--featured p {
+    max-width: 56ch;
+    font-size: var(--fs-body);
   }
 
   .footer__inner {

@@ -2,43 +2,56 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(5, 24, 38, 0.38);
+  background: rgba(5, 24, 38, 0.42);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 240ms var(--ease-in-out);
+  transition: opacity var(--dur-drawer-exit) ease;
 }
 
+/* El fondo sí recibe clics: tocar fuera cierra el panel */
 .contact-backdrop.is-open {
   opacity: 1;
+  pointer-events: auto;
+  transition-duration: var(--dur-drawer);
 }
 
 .contact-panel {
   position: fixed;
   left: 50%;
-  bottom: 14px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   z-index: 55;
   width: min(1040px, calc(100% - 24px));
-  max-height: min(72svh, 620px);
+  max-height: min(78svh, 640px);
   overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.94);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.97);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  padding: 16px;
-  opacity: 0;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  padding: 20px 16px 16px;
+  visibility: hidden;
   pointer-events: none;
-  transform: translate(-50%, calc(100% + 28px));
+  /* Porcentaje del propio alto: funciona sin importar el contenido */
+  transform: translate(-50%, calc(100% + 24px));
+  /* Salida: más corta que la entrada; el usuario ya decidió cerrar */
   transition:
-    opacity 260ms var(--ease-in-out),
-    transform 260ms var(--ease-in-out);
+    transform var(--dur-drawer-exit) var(--ease-out),
+    visibility 0s linear var(--dur-drawer-exit);
 }
 
 .contact-panel.is-open {
-  opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translate(-50%, 0);
+  transition:
+    transform var(--dur-drawer) var(--ease-drawer),
+    visibility 0s;
+}
+
+.contact-panel:focus {
+  outline: none;
 }
 
 .contact-panel__header {
@@ -46,12 +59,14 @@
   align-items: start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .contact-panel__header h2 {
   font-family: "Alexandria", system-ui, sans-serif;
-  font-size: 1.05rem;
+  font-size: var(--fs-subtitle);
+  font-weight: 600;
+  letter-spacing: 0;
   margin: 0;
 }
 
@@ -69,7 +84,16 @@
   color: var(--accent-strong);
   display: grid;
   place-items: center;
+  flex: 0 0 auto;
   cursor: pointer;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-hover) ease;
+}
+
+.contact-panel__close:active,
+.email-popover__header button:active {
+  transform: scale(0.94);
 }
 
 .contact-panel__grid {
@@ -81,15 +105,32 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: rgba(244, 249, 252, 0.74);
-  padding: 14px;
+  padding: 16px;
   display: grid;
+  align-content: start;
   gap: 6px;
   text-align: left;
-  cursor: pointer;
+  color: inherit;
   transition:
-    transform 120ms var(--ease-smooth),
-    background-color 120ms var(--ease-smooth),
-    border-color 120ms var(--ease-smooth);
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
+}
+
+/* Solo lo que es acción parece acción: tarjetas informativas no tienen cursor ni hover */
+a.contact-panel__card,
+button.contact-panel__card {
+  cursor: pointer;
+}
+
+a.contact-panel__card:active,
+button.contact-panel__card:active {
+  transform: scale(0.98);
+}
+
+div.contact-panel__card {
+  background: transparent;
+  border-style: dashed;
 }
 
 button.contact-panel__card {
@@ -98,14 +139,23 @@ button.contact-panel__card {
 
 .contact-panel__card span {
   color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.contact-panel__card .card-icon {
+  margin-bottom: 8px;
 }
 
 .contact-panel__card strong {
   color: var(--ink);
-  line-height: 1.3;
+  line-height: 1.35;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-panel__actions {
@@ -129,13 +179,16 @@ button.contact-panel__card {
   opacity: 0;
   transform: scale(0.96) translateY(-4px);
   transition:
-    opacity 200ms var(--ease-out),
-    transform 200ms var(--ease-out);
+    opacity var(--dur-popover-exit) var(--ease-out),
+    transform var(--dur-popover-exit) var(--ease-out);
 }
 
 .email-popover.is-open {
   opacity: 1;
-  transform: scale(1) translateY(0);
+  transform: none;
+  transition:
+    opacity var(--dur-popover) var(--ease-out),
+    transform var(--dur-popover) var(--ease-out);
 }
 
 .email-popover__header {
@@ -147,7 +200,7 @@ button.contact-panel__card {
 
 .email-popover__header h2 {
   font-family: "Alexandria", system-ui, sans-serif;
-  font-size: 1rem;
+  font-size: var(--fs-subtitle);
   margin: 0;
 }
 
@@ -161,6 +214,7 @@ button.contact-panel__card {
   display: grid;
   place-items: center;
   cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out);
 }
 
 .email-popover__options {
@@ -178,18 +232,40 @@ button.contact-panel__card {
   padding: 0 12px;
   font-weight: 700;
   transition:
-    transform 120ms var(--ease-smooth),
-    background-color 120ms var(--ease-smooth),
-    border-color 120ms var(--ease-smooth);
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
+}
+
+.email-popover__options a:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.contact-panel__card:hover,
+  button.contact-panel__card:hover {
+    border-color: var(--line-strong);
+    background: #ffffff;
+  }
+
+  .contact-panel__close:hover,
+  .email-popover__header button:hover {
+    background: #d9eaf4;
+  }
+
+  .email-popover__options a:hover {
+    border-color: var(--line-strong);
+    background: var(--accent-soft);
+  }
 }
 
 @media (min-width: 760px) {
   .contact-panel {
     bottom: 22px;
-    padding: 18px;
+    padding: 24px;
   }
 
   .contact-panel__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

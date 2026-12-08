@@ -3,7 +3,7 @@
 }
 
 .service-hero {
-  padding: 32px 0 42px;
+  padding: 36px 0 48px;
 }
 
 .service-hero__grid {
@@ -15,10 +15,12 @@
 .service-hero__media {
   min-height: 240px;
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
+  margin: 0;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
+  background: var(--accent-soft);
 }
 
 .service-hero__media img {
@@ -37,8 +39,8 @@
 
 .service-hero__title {
   max-width: 620px;
-  font-size: clamp(2.65rem, 8vw, 4.05rem);
-  line-height: 1.02;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
   overflow-wrap: normal;
   text-wrap: balance;
   word-break: normal;
@@ -46,28 +48,30 @@
 
 .service-hero__title--long-word {
   max-width: 100%;
-  font-size: clamp(2.45rem, 7.2vw, 3.45rem);
-  line-height: 1.04;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
 }
 
 .service-hero__copy p:not(.section-kicker) {
   color: var(--muted);
-  margin: 18px 0 0;
-  max-width: 560px;
+  margin: 20px 0 0;
+  max-width: 58ch;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 .service-price {
   display: grid;
-  gap: 7px;
-  margin-top: 18px;
+  gap: 10px;
+  margin-top: 24px;
 }
 
 .service-price__label {
   color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .service-price__items {
@@ -82,15 +86,15 @@
   gap: 8px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
-  padding: 8px 10px;
-  box-shadow: 0 10px 24px rgba(24, 71, 103, 0.08);
+  background: var(--surface-strong);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
 }
 
 .service-price__item span {
   color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: var(--fs-body);
+  font-weight: 400;
 }
 
 .service-price__amount {
@@ -98,18 +102,20 @@
   display: inline-flex;
   align-items: baseline;
   gap: 3px;
-  font-size: 0.9rem;
+  font-size: var(--fs-subtitle);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .service-price__amount small {
   color: var(--muted);
-  font-size: 0.67rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .service-detail {
-  padding: 10px 0 58px;
+  padding: 16px 0 var(--section-space);
 }
 
 .service-detail__grid {
@@ -120,12 +126,20 @@
 .service-detail__card,
 .other-services {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: 0 14px 34px rgba(24, 71, 103, 0.08);
-  padding: 18px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+  padding: 22px;
+}
+
+.service-detail__card h3::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin-bottom: 14px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .service-detail__card p,
@@ -135,13 +149,14 @@
 }
 
 .other-services {
-  margin-top: 14px;
+  margin-top: var(--space-4);
+  padding: 24px;
 }
 
 .other-services h2 {
   font-family: "Alexandria", system-ui, sans-serif;
-  font-size: 1.1rem;
-  line-height: 1.2;
+  font-size: var(--fs-subtitle);
+  line-height: var(--lh-subtitle);
   margin: 0 0 8px;
 }
 
@@ -153,19 +168,95 @@
 }
 
 .other-services__links a {
-  min-height: 40px;
+  min-height: 44px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--bg);
   color: var(--accent-strong);
   display: inline-flex;
   align-items: center;
-  padding: 0 12px;
-  font-size: 0.86rem;
-  font-weight: 800;
+  padding: 0 14px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
 }
 
-@media (min-width: 760px) {
+.other-services__links a:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .other-services__links a:hover {
+    border-color: var(--line-strong);
+    background: var(--accent-soft);
+  }
+}
+
+/*
+ * Entrada de la página de servicio (una vez al cargar):
+ *   título (protagonista) -> descripción, precio y acciones se superponen
+ *   imagen: se revela de abajo hacia arriba con clip-path (sin mover el layout)
+ */
+@keyframes service-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 12px));
+  }
+}
+
+@keyframes service-unveil {
+  from {
+    clip-path: inset(0 0 100% 0 round var(--radius-lg));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-lg));
+  }
+}
+
+@keyframes service-image-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+.js .service-hero__copy > * {
+  animation: service-rise 640ms var(--ease-out) both;
+}
+
+.js .service-hero__copy > .section-kicker {
+  --rise: 8px;
+}
+
+.js .service-hero__copy > h1 {
+  --rise: 18px;
+  animation-delay: 40ms;
+}
+
+.js .service-hero__copy > p:not(.section-kicker) {
+  animation-delay: 120ms;
+}
+
+.js .service-hero__copy > .service-price {
+  animation-delay: 180ms;
+}
+
+.js .service-hero__copy > .service-actions {
+  --rise: 8px;
+  animation-delay: 220ms;
+}
+
+.js .service-hero__media {
+  animation: service-unveil 900ms var(--ease-in-out) 100ms both;
+}
+
+.js .service-hero__media img {
+  animation: service-image-settle 1200ms var(--ease-out) 100ms both;
+}
+
+@media (min-width: 1024px) {
   .service-detail__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -188,10 +279,10 @@
   }
 
   .service-hero__title {
-    font-size: clamp(3rem, 4.1vw, 4.05rem);
+    font-size: var(--fs-title);
   }
 
   .service-hero__title--long-word {
-    font-size: clamp(3rem, 3.25vw, 3.45rem);
+    font-size: var(--fs-title);
   }
 }
