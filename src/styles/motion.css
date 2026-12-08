@@ -1,20 +1,76 @@
+/*
+ * Movimiento reducido = menos y más suave, no cero.
+ * Se conservan los fundidos de opacidad/color (ayudan a entender qué cambió)
+ * y se elimina todo desplazamiento, escala y revelado con clip-path.
+ */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  @keyframes reduced-fade {
+    from {
+      opacity: 0;
+    }
   }
 
-  .reveal,
+  .js .hero__copy > *,
+  .js .hero__summary,
+  .js .service-hero__copy > * {
+    animation: reduced-fade 320ms ease both !important;
+  }
+
+  .js .service-hero__media,
+  .js .service-hero__media img {
+    animation: none !important;
+  }
+
+  .js .reveal,
+  .js .reveal.is-visible {
+    transform: none !important;
+    transition: opacity 320ms ease !important;
+    transition-delay: 0ms !important;
+  }
+
   .nav,
+  .nav.is-open,
   .contact-panel,
+  .contact-panel.is-open,
   .email-popover,
-  .service-menu {
+  .email-popover.is-open,
+  .service-menu,
+  .floating-actions,
+  .floating-actions.is-hidden,
+  .menu-button .icon,
+  .hero__audio-icon {
+    transform: none !important;
+  }
+
+  /* El panel de contacto no se desliza: aparece con fundido */
+  .contact-panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    margin: 0 auto;
+    max-width: 1040px;
+    opacity: 0;
+    transition:
+      opacity 200ms ease,
+      visibility 0s linear 200ms !important;
+  }
+
+  .contact-panel.is-open {
+    opacity: 1;
+    transition:
+      opacity 200ms ease,
+      visibility 0s !important;
+  }
+
+  .button,
+  .service-card,
+  .floating-actions a,
+  .contact-panel__card,
+  .other-services__links a {
     transform: none !important;
   }
 }

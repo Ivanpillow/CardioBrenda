@@ -1,24 +1,76 @@
 :root {
   color-scheme: light;
+
+  /* Color: un solo acento (azul clínico). El verde de WhatsApp es semántico de marca externa. */
   --bg: #f4f9fc;
   --surface: rgba(255, 255, 255, 0.78);
   --surface-strong: rgba(255, 255, 255, 0.94);
   --ink: #132735;
   --ink-inverse: #f7fbfd;
-  --muted: #607381;
+  --muted: #566a78;
   --line: rgba(29, 70, 95, 0.16);
+  --line-strong: rgba(19, 93, 141, 0.32);
   --accent: #135d8d;
   --accent-strong: #0d456b;
+  --accent-deep: #0a3552;
   --accent-soft: #e7f2f8;
   --whatsapp: #128c7e;
-  --shadow: 0 18px 42px rgba(24, 71, 103, 0.14);
+  --whatsapp-strong: #0f766b;
+
+  /* Elevación: tres niveles, misma luz (arriba) en todo el sitio */
+  --shadow-sm: 0 1px 2px rgba(19, 39, 53, 0.06), 0 4px 12px rgba(24, 71, 103, 0.06);
+  --shadow-md: 0 2px 4px rgba(19, 39, 53, 0.05), 0 14px 34px rgba(24, 71, 103, 0.1);
+  --shadow: 0 4px 8px rgba(19, 39, 53, 0.05), 0 22px 48px rgba(24, 71, 103, 0.16);
+
+  /* Forma: un solo sistema de radios (suave) */
+  --radius-sm: 6px;
   --radius: 8px;
+  --radius-lg: 14px;
+
+  /* Espaciado en escala de 4/8 pt */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --section-space: clamp(64px, 9vw, 112px);
+
+  /*
+   * Tipografía: 2 familias, 5 tamaños, 3 pesos (400 / 600 / 700).
+   *   título    -> h1, h2 (Playfair Display)
+   *   subtítulo -> h3, texto introductorio, títulos de paneles, precios
+   *   kicker    -> etiquetas de sección y hero
+   *   cuerpo    -> todo lo demás: párrafos, botones, navegación
+   */
+  --fs-title: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+  --fs-subtitle: 1.125rem;
+  --fs-kicker: 1rem;
+  --fs-hero-kicker: 0.780rem;
+  --fs-body: 0.9375rem;
+  --lh-title: 1.06;
+  --lh-subtitle: 1.35;
+  --lh-body: 1.6;
+
   --topbar-height: 42px;
   --header-height: 70px;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Movimiento: una familia de curvas fuertes (nunca ease-in en UI) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-press: 140ms;
+  --dur-hover: 180ms;
+  --dur-popover: 180ms;
+  --dur-popover-exit: 130ms;
+  --dur-drawer: 420ms;
+  --dur-drawer-exit: 260ms;
+  --dur-reveal: 560ms;
+
   font-family: "Alexandria", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--ink);

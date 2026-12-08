@@ -3,7 +3,7 @@
   min-height: calc(100svh - var(--header-height));
   display: grid;
   align-items: center;
-  padding: 34px 0 46px;
+  padding: 40px 0 56px;
   isolation: isolate;
   overflow: hidden;
   background: #0d2d42;
@@ -29,6 +29,19 @@
   filter: saturate(0.98) contrast(1.04);
 }
 
+/*
+ * El video entra con un fundido cuando ya tiene cuadros listos, en lugar de
+ * aparecer de golpe sobre el fondo azul. Decoración: solo opacidad.
+ */
+.js .hero__background--video {
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.js .hero__background--video.is-ready {
+  opacity: 1;
+}
+
 .hero__audio-toggle {
   position: absolute;
   right: 18px;
@@ -46,29 +59,37 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition:
-    transform 120ms var(--ease-smooth),
-    background-color 120ms var(--ease-smooth),
-    border-color 120ms var(--ease-smooth),
-    color 120ms var(--ease-smooth);
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease,
+    color var(--dur-hover) ease;
 }
 
 .hero__audio-toggle.is-muted {
-  color: #d83a3a;
+  color: var(--accent-strong);
   background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(216, 58, 58, 0.36);
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 .hero__audio-toggle:active {
-  transform: scale(0.96);
+  transform: scale(0.94);
 }
 
+/* Íconos apilados en la misma celda: el cambio de estado es un cruce, no un salto */
 .hero__audio-icon {
-  display: none;
+  grid-area: 1 / 1;
+  display: grid;
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 200ms var(--ease-out);
 }
 
 .hero__audio-toggle.is-muted .hero__audio-icon--muted,
 .hero__audio-toggle:not(.is-muted) .hero__audio-icon--sound {
-  display: grid;
+  opacity: 1;
+  transform: none;
 }
 
 .hero::before {
@@ -77,29 +98,66 @@
   inset: 0;
   z-index: -1;
   background:
+    linear-gradient(0deg, rgba(5, 22, 34, 0.5) 0%, rgba(5, 22, 34, 0) 38%),
     linear-gradient(
       90deg,
-      rgba(6, 28, 43, 0.76) 0%,
-      rgba(8, 42, 62, 0.62) 44%,
-      rgba(8, 42, 62, 0.34) 100%
+      rgba(6, 28, 43, 0.8) 0%,
+      rgba(8, 42, 62, 0.62) 46%,
+      rgba(8, 42, 62, 0.3) 100%
     );
 }
 
+/*
+ * Móvil: la primera pantalla (--stage) es un retrato. Texto arriba, botones
+ * abajo y la cara de la doctora libre en el centro. La foto se escala y se
+ * coloca respecto a --stage (no al alto total del hero), así la cara cae en el
+ * hueco entre el texto y los botones sin importar cuánto mida la tarjeta.
+ */
 @media (max-width: 759px) {
+  .hero {
+    --stage: calc(100vh - var(--header-height));
+    --stage: calc(100svh - var(--header-height));
+    align-items: start;
+  }
+
+  .hero__background--image {
+    inset: auto 0;
+    top: calc(var(--stage) * 0.13);
+    height: calc(var(--stage) * 1.2);
+  }
+
+  /* Bordes de la foto fundidos con el azul del hero: sin cortes visibles */
+  .hero__background--image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      #0d2d42 0%,
+      rgba(13, 45, 66, 0) 18%,
+      rgba(13, 45, 66, 0) 72%,
+      #0d2d42 100%
+    );
+  }
+
   .hero__background img {
-    object-position: 52% center;
+    object-position: 48% center;
     filter: saturate(1.02) contrast(1.03);
   }
 
+  /* Más oscuro detrás del texto y los botones, más claro sobre la cara */
   .hero::before {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(5, 22, 34, 0.76) 0%,
-        rgba(6, 28, 43, 0.64) 34%,
-        rgba(6, 28, 43, 0.52) 100%
-      );
+    background: linear-gradient(
+      180deg,
+      rgba(5, 22, 34, 0.72) 0,
+      rgba(5, 22, 34, 0.6) calc(var(--stage) * 0.3),
+      rgba(5, 22, 34, 0.16) calc(var(--stage) * 0.42),
+      rgba(5, 22, 34, 0.16) calc(var(--stage) * 0.62),
+      rgba(5, 22, 34, 0.62) calc(var(--stage) * 0.78),
+      rgba(5, 22, 34, 0.55) 100%
+    );
   }
+
 }
 
 @media (min-width: 760px) {
@@ -118,7 +176,7 @@
 
 .hero__inner {
   display: grid;
-  gap: 22px;
+  gap: var(--space-6);
 }
 
 .hero .section-kicker,
@@ -127,15 +185,30 @@
   color: var(--ink-inverse);
 }
 
+.hero .section-kicker {
+  position: relative;
+  top: -16px;
+  color: rgba(247, 251, 253, 0.82);
+  font-size: var(--fs-hero-kicker);
+}
+
+@media (max-width: 759px) {
+  .hero .section-kicker {
+    text-align: center;
+  }
+}
+
 .hero h1 {
   max-width: 720px;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.24);
 }
 
 .hero__lead {
-  max-width: 570px;
-  margin: 18px 0 0;
-  font-size: clamp(1rem, 4.5vw, 1.18rem);
+  max-width: 40ch;
+  margin: 20px 0 0;
+  color: rgba(247, 251, 253, 0.9);
+  font-size: var(--fs-subtitle);
+  line-height: 1.5;
 }
 
 .hero__actions,
@@ -143,58 +216,48 @@
 .service-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
-.quick-actions {
-  width: min(100%, 560px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.quick-actions a {
-  min-height: 50px;
-  border: 1px solid rgba(247, 251, 253, 0.22);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.16);
+.hero .button--ghost {
   color: var(--ink-inverse);
-  display: grid;
-  place-items: center;
-  gap: 4px;
-  padding: 8px 6px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition:
-    transform 120ms var(--ease-smooth),
-    border-color 120ms var(--ease-smooth),
-    background-color 120ms var(--ease-smooth);
+}
+
+.hero .button--secondary {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.9);
 }
 
 .hero__summary {
   border: 1px solid rgba(247, 251, 253, 0.24);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.16);
-  min-height: 310px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 60px rgba(0, 0, 0, 0.2);
   display: grid;
-  align-content: center;
-  gap: 18px;
-  padding: 18px;
+  /* Información arriba (lo que el paciente busca), marca abajo y discreta */
+  align-content: space-between;
+  gap: 24px;
+  padding: 22px;
   color: var(--ink-inverse);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
 }
 
 .hero__logo-frame {
-  width: min(100%, 360px);
-  height: 128px;
-  margin: 0 auto;
-  border-radius: var(--radius);
+  width: 100%;
+  height: 88px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(247, 251, 253, 0.22);
+  border-radius: 0;
+}
+
+.hero__logo-frame img {
+  width: min(100%, 220px);
+  height: 68px;
 }
 
 .hero__logo-frame img {
@@ -203,55 +266,135 @@
 
 .appointment-panel {
   display: grid;
-  gap: 10px;
-  border-top: 1px solid rgba(247, 251, 253, 0.22);
-  padding-top: 14px;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
 }
 
 .appointment-panel div {
   display: grid;
-  gap: 2px;
+  gap: 3px;
 }
 
 .appointment-panel span {
   color: rgba(247, 251, 253, 0.72);
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .appointment-panel strong {
-  font-size: 0.9rem;
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+/*
+ * Entrada del hero (una vez por visita, al cargar):
+ *   título  -> protagonista: sube más y dura más
+ *   texto, acciones -> apoyo: se superponen con retrasos decrecientes
+ *   tarjeta resumen -> apoyo: fundido + escala leve, sin desplazamiento largo
+ * Todo es clickeable desde el primer cuadro (la animación nunca bloquea).
+ */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 16px));
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.js .hero__copy > * {
+  animation: hero-rise 720ms var(--ease-out) both;
+}
+
+.js .hero__copy > .section-kicker {
+  --rise: 10px;
+  animation-duration: 560ms;
+}
+
+.js .hero__copy > h1 {
+  --rise: 22px;
+  animation-delay: 40ms;
+}
+
+.js .hero__copy > .hero__lead {
+  --rise: 14px;
+  animation-delay: 140ms;
+}
+
+.js .hero__copy > .hero__actions {
+  --rise: 10px;
+  animation-delay: 210ms;
+  animation-duration: 620ms;
+}
+
+.js .hero__summary {
+  animation: hero-settle 800ms var(--ease-out) 180ms both;
 }
 
 @media (min-width: 760px) {
   .hero {
     min-height: calc(100svh - var(--topbar-height) - var(--header-height));
-    padding: 58px 0 70px;
+    padding: 64px 0 80px;
   }
 
   .hero__inner {
     grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.75fr);
     align-items: center;
-    gap: 54px;
+    gap: 56px;
   }
 
   .hero__summary {
-    min-height: 430px;
-    padding: 24px;
+    min-height: 400px;
+    padding: 28px;
   }
 
   .hero__logo-frame {
-    width: min(100%, 380px);
-    height: 136px;
+    height: 100px;
+  }
+
+  .hero__logo-frame img {
+    width: min(100%, 250px);
+    height: 78px;
   }
 }
 
 @media (max-width: 420px) {
-  .hero__actions .button {
+  .hero__actions .button:not(.button--ghost) {
     flex: 1 1 100%;
   }
 
-  .quick-actions a {
-    font-size: 0.68rem;
+  .hero__actions .button--ghost {
+    margin: 0 auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__audio-toggle:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .hero__audio-toggle.is-muted:hover {
+    background: #ffffff;
+  }
+}
+
+/* Móvil: los botones bajan al final de la primera pantalla; la cara queda libre */
+@media (max-width: 759px) {
+  .hero__copy {
+    min-height: calc(var(--stage) - 40px - var(--space-5));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__copy .hero__actions {
+    margin-top: auto;
+    padding-top: 28px;
   }
 }
