@@ -121,6 +121,42 @@
     setContactPanel(!isContactPanelOpen(), trigger);
   };
 
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Respaldo para navegadores sin API de portapapeles
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+      document.body.appendChild(field);
+      field.select();
+      const ok = document.execCommand("copy");
+      field.remove();
+      return ok;
+    }
+  };
+
+  const initCopyButtons = () => {
+    const status = document.querySelector("[data-copy-status]");
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      let timer;
+      button.addEventListener("click", async () => {
+        const ok = await copyText(button.dataset.copy);
+        if (!ok) return;
+        button.classList.add("is-copied");
+        if (status) status.textContent = "Copiado al portapapeles";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          button.classList.remove("is-copied");
+          if (status) status.textContent = "";
+        }, 1600);
+      });
+    });
+  };
+
   const initHeroVideo = () => {
     const video = document.querySelector("[data-hero-video]");
     const toggle = document.querySelector("[data-hero-audio-toggle]");
@@ -294,6 +330,15 @@
           closeServicesMenu();
         }
 
+        // Móvil: tocar fuera del menú desplegable lo cierra
+        if (
+          menuButton?.getAttribute("aria-expanded") === "true" &&
+          !target.closest("[data-nav]") &&
+          !target.closest("[data-menu-button]")
+        ) {
+          closeMenu();
+        }
+
         const emailPopover = document.querySelector("[data-email-popover]");
         if (
           emailPopover &&
@@ -326,6 +371,7 @@
         if (menuWasOpen) menuButton.focus({ preventScroll: true });
       });
 
+      initCopyButtons();
       initReveal();
     }
   };

@@ -171,7 +171,7 @@
       image: asset("Assets/services/valoracion-preoperatoria.jpg"),
       page: page("servicios/valoracion-preoperatoria"),
       summary: "Información sobre la valoración preoperatoria.",
-      prices: [{ label: "Valoración preoperatoria", value: "1,200" }],
+      prices: [{ label: "Valoración preoperatoria", value: "2,000" }],
       description: "Información sobre la valoración preoperatoria.",
       detailCards: []
     }
@@ -191,12 +191,12 @@
     },
     contact: {
       email: "cardiobrendam@gmail.com",
-      // Teléfono de trabajo de la doctora: se usa para llamadas
-      phone: "+525572047990",
-      displayPhone: "55 7204 7990",
-      // Asistente virtual de agenda (WhatsApp): todos los botones de agendar van aquí
-      whatsappPhone: "525599629260",
-      displayWhatsapp: "55 9962 9260",
+      // Llamadas y agenda virtual (asistente): botones de "Llamar"
+      phone: "+525599629260",
+      displayPhone: "55 9962 9260",
+      // WhatsApp Business de la doctora: botones de WhatsApp / "Agendar"
+      whatsappPhone: "525572047990",
+      displayWhatsapp: "55 7204 7990",
       instagram: "https://www.instagram.com/cardiobrendamunoz/",
       instagramHandle: "@cardiobrendamunoz",
       doctoralia: "https://www.doctoralia.com.mx/perfil/brenda-hernandez-munoz",

@@ -101,6 +101,11 @@
   gap: 10px;
 }
 
+.contact-panel__item {
+  position: relative;
+  display: grid;
+}
+
 .contact-panel__card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -156,6 +161,75 @@ button.contact-panel__card {
   font-variant-numeric: tabular-nums;
   min-width: 0;
   overflow-wrap: anywhere;
+  /* El dato se puede seleccionar a mano además de copiarse con el botón */
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Espacio para el botón de copiar en la esquina */
+.contact-panel__item:has(.copy-button) .contact-panel__card {
+  padding-right: 56px;
+}
+
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  color: var(--accent-strong);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-hover) ease,
+    border-color var(--dur-hover) ease;
+}
+
+.copy-button:active {
+  transform: scale(0.94);
+}
+
+/* Íconos apilados: copiar -> palomita al copiar, sin saltos */
+.copy-button__icon {
+  grid-area: 1 / 1;
+  width: 1.05rem;
+  height: 1.05rem;
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.copy-button__icon--done {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.copy-button.is-copied {
+  background: var(--accent-soft);
+  border-color: var(--line-strong);
+}
+
+.copy-button.is-copied .copy-button__icon--copy {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.copy-button.is-copied .copy-button__icon--done {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copy-button:hover {
+    background: var(--accent-soft);
+    border-color: var(--line-strong);
+  }
 }
 
 .contact-panel__actions {
