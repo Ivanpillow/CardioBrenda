@@ -14,9 +14,11 @@
       : "Hola Dra. Brenda, me gustaría agendar una cita.";
 
   window.CardioLinks = {
+    // El mapa abre el WTC (Montecito 38 es su dirección); el texto visible sigue mostrando Montecito 38
     maps:
       "https://www.google.com/maps/search/?api=1&query=" +
-      encode("Montecito 38, Nápoles, Benito Juárez, 03810, Ciudad de México"),
+      encode("World Trade Center Ciudad de México") +
+      "&query_place_id=ChIJ4RZEj3H_0YURnGJSCI9pNW4",
     tel: `tel:${contact.phone}`,
     whatsapp: (message = defaultMessage) =>
       `https://wa.me/${contact.whatsappPhone}?text=${encode(message)}`,
